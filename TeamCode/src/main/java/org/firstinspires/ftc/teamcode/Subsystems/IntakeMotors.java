@@ -13,7 +13,11 @@ public class IntakeMotors {
 
             intakeMotor = hwMap.get(DcMotorEx.class, "intake_motor");
             intakeMotor.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
-            intakeMotor.setDirection(DcMotorEx.Direction.REVERSE);
+
+    }
+
+    public void reverseIntakeMotor(HardwareMap hwMap){
+
 
     }
 

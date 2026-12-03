@@ -6,13 +6,13 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 
-@TeleOp
-@Disabled
+@TeleOp (name = "KsTuner", group = "TeleOp")
+
 public class KsTuner extends OpMode {
 
     flyWheelmain flywheel = new flyWheelmain();
 
-    public static double kS = 0.17;
+    public static double kS = 0.001200;
 
     double[] increments = {0.000001, 0.00001, 0.0001, 0.001, 0.01};
 
