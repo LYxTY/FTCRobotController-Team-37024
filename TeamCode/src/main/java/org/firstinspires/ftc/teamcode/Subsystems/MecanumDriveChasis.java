@@ -59,7 +59,7 @@ public class MecanumDriveChasis {
         RevHubOrientationOnRobot RevOrientation = new RevHubOrientationOnRobot(
 
                 RevHubOrientationOnRobot.LogoFacingDirection.FORWARD,
-                RevHubOrientationOnRobot.UsbFacingDirection.RIGHT);
+                RevHubOrientationOnRobot.UsbFacingDirection.LEFT);
 
         imu.initialize(new IMU.Parameters(RevOrientation));
 

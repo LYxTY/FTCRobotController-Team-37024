@@ -7,14 +7,6 @@ import com.qualcomm.robotcore.hardware.ServoImplEx;
 
 public class ShooterMain {
 
-    public Servo lingurita2;
-    public Servo axonShooter;
-
-    public void init(HardwareMap hwMap){
-
-
-        lingurita2 = hwMap.get(Servo.class, "lingura");
 
     }
 
-}

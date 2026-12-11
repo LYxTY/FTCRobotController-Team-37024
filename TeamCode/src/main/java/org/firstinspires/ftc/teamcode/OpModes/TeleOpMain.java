@@ -44,6 +44,10 @@ public class TeleOpMain extends LinearOpMode {
 
     public Servo shooterServo;
 
+    public Servo ServoRotation;
+
+    public Servo lingurita2;
+
     boolean linguritaOn = false;
 
     boolean shooterOn = false;
@@ -53,7 +57,13 @@ public class TeleOpMain extends LinearOpMode {
 
     boolean lastXState = false;
 
+    public static double kV = 0.0051;
 
+    public double kS = 0.0651;
+
+    public double kP = 0;
+
+    public double goalRPM = 2200;
 
 
     @Override
@@ -63,8 +73,6 @@ public class TeleOpMain extends LinearOpMode {
 
         // flywheel init
         flyWheel.init(hardwareMap);
-
-        shooter.init(hardwareMap);
 
 
 
@@ -80,23 +88,23 @@ public class TeleOpMain extends LinearOpMode {
 
         transferMotor = hardwareMap.get(DcMotorEx.class, "intake_motor2");
         transferMotor.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
-        transferMotor.setDirection(DcMotorEx.Direction.REVERSE);
+        transferMotor.setDirection(DcMotorEx.Direction.FORWARD);
 
 
 
         // servo angle
 
         shooterServo = hardwareMap.get(Servo.class, "shooter_pitch");
-        shooterServo.setPosition(0.5);
-        shooterServo.scaleRange(-0.1, 1);
+
 
         // axon rotation
 
 
+        ServoRotation = hardwareMap.get(Servo.class, "turret_servo");
         // lingurita
 
-        shooter.lingurita2 = hardwareMap.get(Servo.class, "lingura");
-        shooter.lingurita2.setPosition(0);
+        lingurita2 = hardwareMap.get(Servo.class, "lingura");
+
 
 
 
@@ -106,6 +114,9 @@ public class TeleOpMain extends LinearOpMode {
 
 
         waitForStart();
+
+        lingurita2.setPosition(0.25);
+
 
         ElapsedTime timer = new ElapsedTime();
 
@@ -144,32 +155,39 @@ public class TeleOpMain extends LinearOpMode {
 
 
             // Flywheel Loop
+
+            double feedForward = (kV * goalRPM) * kS;
+            double error = goalRPM - flyWheel.getRPM();
+            double feedBack = error * kP;
+
+
             if (gamepad1.b && !lastBState) {
                 shooterOn = !shooterOn;
             }
             lastBState = gamepad1.b;
             if (shooterOn) {
-                flyWheel.motorPower(1700);
+                flyWheel.motorPower(feedBack + feedForward);
             } else {
-               flyWheel.motorPower(0);
+               flyWheel.stopMotor();
             }
 
 
-            if (gamepad1.dpadDownWasPressed()) {
-                shooterServo.setPosition(0.5);
 
+            // lingurita
+
+            if (gamepad1.square && !lastXState) {
+                linguritaOn = !linguritaOn;
             }
-            if (gamepad1.dpadUpWasPressed()) {
-                shooterServo.setPosition(-0.1);
-
+            lastXState = gamepad1.square;
+            if (linguritaOn) {
+                lingurita2.setPosition(0);
+            } else {
+                lingurita2.setPosition(0.25);
             }
 
-
-            // axon loop
-
+            ServoRotation.close();
 
 
-            telemetry.addData("intakeRPM", im.getRPM());
             telemetry.update();
 
 
